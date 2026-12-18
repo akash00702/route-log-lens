@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Route Log Lens</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="analyze.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <p class="tag">HTTP DEBUGGING / OFFLINE TOOL</p>
+  <h1>Route Log Lens</h1>
+  <p>See which API routes fail most often or respond slowly, without uploading a log file.</p>
+  <p id="format">Use one JSON object per line with <code>method</code>, <code>route</code>, <code>status</code> and <code>duration_ms</code>. Use parameterized routes such as <code>/api/items/:id</code>, not raw URLs or personal data. Limit: 2 MiB.</p>
+  <label for="logs">Request logs</label>
+  <textarea id="logs" rows="8" spellcheck="false" aria-describedby="format"></textarea>
+  <div class="actions">
+    <button type="button" id="analyze">Analyze pasted logs</button>
+    <button type="button" id="demo">Try sample logs</button>
+  </div>
+  <label for="file">Or open a local log file</label>
+  <input id="file" type="file" accept=".jsonl,.ndjson,.log,.txt,application/x-ndjson,text/plain">
+  <p id="status" role="status"></p>
+  <div class="table-wrap">
+    <table id="report" hidden>
+      <caption>Routes ranked by 5xx responses, then p95 latency</caption>
+      <thead><tr><th scope="col">Route</th><th scope="col">Requests</th><th scope="col">5xx</th><th scope="col">p95 (ms)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
